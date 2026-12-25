@@ -1,0 +1,27 @@
+html.blood reference and distribution notices
+
+The source includes extracted names, applicability keys and reference
+identifiers. The project transforms these into sorted lists, tables,
+policy catalogs and generated Blood declarations. The reference sources
+do not endorse this project. See tools/README.md for retrieval dates,
+exact URLs, transformations and original input digests. The five extracted
+snapshots are identified by tools/references.sha256.
+
+WHATWG HTML Living Standard, copyright WHATWG contributors.
+https://html.spec.whatwg.org/ (element, form, attribute and parsing data)
+Creative Commons Attribution 4.0 <https://creativecommons.org/licenses/by/4.0/>
+
+WAI-ARIA 1.2 and 1.3, ARIA in HTML, SVG 2, CSS Masking and Filter Effects
+are W3C specifications. Copyright W3C and respective contributors.
+https://www.w3.org/TR/  https://www.w3.org/copyright/document-license/
+The source documents retain their respective notices and terms. This
+repository includes vocabulary and classification data, not copies of
+the specification documents.
+
+The HTMX inventory records identifiers and checksums from htmx 2.0.11
+(https://github.com/bigskysoftware/htmx, 0BSD). Its runtime, Chromium,
+Playwright and their dependencies are fetched separately for local tests.
+Blood native sources and the GraphQL parser and server (MIT) are resolved
+separately using tests/http/package.lock and tests/graphql/package.lock.
+Neither toolchain nor integration dependency caches ship in the archive.
+The fixtures, assertions and benchmark workloads are project sources.

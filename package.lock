@@ -1,0 +1,26 @@
+Lock {
+  deps: [
+    LockedDep {
+      name: "graphql"
+      url: "https://github.com/cjanietz/graphql.blood.git"
+      version: "0.1.0"
+      commit: "95299a033f2f51950d8b1d82413a66bfbc24420e"
+      hash: "blake3:cb4e2d7f51ac90ec0eace505c894a1e32e96e1a8fae6532061c36b13e8e6f2fe"
+    }
+    LockedDep {
+      name: "graphql_server"
+      url: "https://github.com/cjanietz/graphql-server.blood.git"
+      version: "0.1.0"
+      commit: "b80c201eda2c75e2100c08a3eb8c5e5684352728"
+      hash: "blake3:69e9889f17f94f2eee817570e3a208c09fea1dde5d5334fb73511b2cbdbd3c58"
+      deps: ["graphql"]
+    }
+    LockedDep {
+      name: "html_dsl"
+      url: "https://github.com/cjanietz/html.blood.git"
+      version: "1.0.0"
+      commit: "7c51a9fedac03a65240345adcac53cbd93f94d59"
+      hash: "blake3:55cd688af0e590246f2738e444df3558a2af73c59bc306e1d24a9f860b8a6880"
+    }
+  ]
+}

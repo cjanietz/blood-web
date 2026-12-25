@@ -1,0 +1,9 @@
+Package {
+    name: "client"
+    ffi: Ffi { symbols: ["run_query"] }
+    deps: [
+        Dep { name: "html_dsl", source: .Git { url: "https://github.com/cjanietz/html.blood.git", rev: "7c51a9fedac03a65240345adcac53cbd93f94d59" }, caps: [] }
+        Dep { name: "graphql", source: .Git { url: "https://github.com/cjanietz/graphql.blood.git", rev: "95299a033f2f51950d8b1d82413a66bfbc24420e" }, caps: [] }
+        Dep { name: "graphql_server", source: .Git { url: "https://github.com/cjanietz/graphql-server.blood.git", rev: "b80c201eda2c75e2100c08a3eb8c5e5684352728" }, caps: [] }
+    ]
+}

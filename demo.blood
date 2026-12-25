@@ -1,0 +1,59 @@
+namespace client
+
+@derive(Copy)
+struct Greetings {}
+
+impl graphql_server.Resolver<str> for Greetings {
+    fn resolve(mut app: Self, prefix: str, id: u64, key: str, parent: graphql.Node,
+               args: graphql_server.Variables) -> Result<Option<graphql.Node>, graphql_server.Problem> {
+        if key == "greet" && args.values.get_view("name") is .Some(name) {
+            return .Ok(.Some(graphql_server.string_value("$prefix, ${name.value}!")))
+        }
+        .Ok(.None)
+    }
+}
+
+fn render(reply: graphql_server.Response) -> str {
+    let .Some(data) = reply.data else { return "" }
+    let obj = std.json.decode<std.json.Value>(data) ?? return ""
+    let .Object { keys, values } = obj else { return "" }
+    let page = html_dsl.fragment { h =>
+        for i in 0..obj.len() {
+            if values.get(i).as_str() is .Some(text) { h.h1(text) }
+        }
+    }
+    let .Ok(html) = page else { return "" }
+    html.take()
+}
+
+@derive(std.Json)
+struct ResultView { syntax: str, response: str = "", html: str = "" }
+
+fn demo(source: str) -> ResultView {
+    // Parse separately so a visitor can distinguish syntax from schema errors.
+    let opts = graphql.Options { max_bytes: 1024, max_tokens: 96, max_comments: 16, max_depth: 8 }
+    let tree = match graphql.parse_with(source, opts) {
+        .Err(e) => return ResultView { syntax: "${e.position.line}:${e.position.column}  ${e.message}" },
+        .Ok(doc) => doc
+    }
+    let count = tree.root.children.len()
+    let syntax = if count == 1 { "Document · 1 definition" } else { "Document · $count definitions" }
+    let .Ok(schema) = graphql_server.compile_schema("type Query { greet(name: String!): String! }") else {
+        return ResultView { syntax: "Schema unavailable" }
+    }
+    let app = Greetings {}
+    let reply = match graphql_server.prepare(schema, source) {
+        .Err(problem) => graphql_server.request_error(problem),
+        .Ok(op) => graphql_server.execute(schema, op, "", "", graphql_server.Variables {}, "Hello", mut app)
+    }
+    ResultView { syntax, response: graphql_server.response_json(reply), html: render(reply) }
+}
+
+@export("run_query")
+pub fn run_query(input: [u8], mut output: [u8]) -> u64 {
+    let text = std.json.encode(demo(std.text.from_utf8_lossy(input)))
+    let bytes = std.bytes.of_str(text)
+    if bytes.len() > output.len() { return 0 }
+    for i in 0..bytes.len() { output[i] = bytes[i] }
+    bytes.len()
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-type="software" data-radius="soft">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#18191b">
+  <title>GraphQL to HTML in Blood · Interactive playground</title>
+  <meta name="description" content="Run a GraphQL query in your browser with three open-source Blood libraries. Inspect syntax errors, the JSON response and escaped HTML from WebAssembly.">
+  <link rel="canonical" href="https://cjanietz.github.io/blood-web/">
+  <meta property="og:url" content="https://cjanietz.github.io/blood-web/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="GraphQL to HTML in Blood">
+  <meta property="og:description" content="Edit a query and see three Blood libraries parse it, run a resolver and escape HTML in your browser.">
+  <meta property="og:image" content="https://cjanietz.github.io/blood-web/share.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="assets/moments/counter-rolls/moment.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <script type="module" src="assets/moments/moments.js"></script>
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <header class="nav"><div class="wrap bar">
+    <a class="skip-link" href="#query">Skip to query</a>
+    <a class="brand" href="https://github.com/cjanietz/blood-web"><img src="icon.svg" alt="" width="34" height="34">Blood Web</a>
+    <nav><a href="https://github.com/cjanietz/blood-web/blob/main/demo.blood">View Blood source <span aria-hidden="true">↗</span></a></nav>
+  </div></header>
+  <main id="top">
+    <section class="hero hero--split" data-enter aria-labelledby="headline">
+      <div class="wrap"><div class="hero-text grid hero__grid">
+        <div class="intro hero__text span-6">
+          <h1 id="headline">GraphQL to HTML <span>in Blood</span></h1>
+          <p class="lead">Try three Blood libraries in WebAssembly. Edit the query and see how the renderer escapes the ampersand.</p>
+          <div class="libraries" data-moment="counter-rolls">
+            <a href="https://github.com/cjanietz/graphql.blood"><span data-count>01</span><strong>graphql.blood</strong><small>Parse a document</small><i aria-hidden="true">↗</i></a>
+            <a href="https://github.com/cjanietz/graphql-server.blood"><span data-count>02</span><strong>graphql-server.blood</strong><small>Validate and run a query</small><i aria-hidden="true">↗</i></a>
+            <a href="https://github.com/cjanietz/html.blood"><span data-count>03</span><strong>html.blood</strong><small>Render escaped HTML</small><i aria-hidden="true">↗</i></a>
+          </div>
+          <a class="build" href="https://github.com/cjanietz/blood-web#run-locally">Build with Blood 0.0.20 ↗</a>
+        </div>
+        <div class="app-frame hero__media span-6 start-7" data-visual>
+          <div class="row">
+            <label for="query">GraphQL query</label>
+            <select id="example" aria-label="Load example" disabled>
+              <option value="" hidden>Custom</option>
+              <option value="greeting" selected>Greeting</option>
+              <option value="aliases">Two aliases</option>
+              <option value="field">Unknown field</option>
+              <option value="syntax">Syntax error</option>
+            </select>
+          </div>
+          <textarea id="query" rows="4" maxlength="1024" spellcheck="false" autocapitalize="off" autocomplete="off">{
+  greet(name: "Ada &amp; Lin")
+}</textarea>
+          <div class="row actions">
+            <button type="button" class="btn btn--primary" id="run" disabled>Run query</button>
+            <output id="status" aria-live="polite">Loading WebAssembly…</output>
+          </div>
+          <dl class="result"><dt><span>01</span> Syntax</dt><dd><pre id="syntax">—</pre></dd></dl>
+          <dl class="result"><dt><span>02</span> JSON response</dt><dd><pre id="json">—</pre></dd></dl>
+          <dl class="result"><dt><span>03</span> HTML source</dt><dd><pre id="html">—</pre></dd></dl>
+          <noscript>Enable JavaScript to run the WebAssembly demo.</noscript>
+        </div>
+      </div></div>
+    </section>
+  </main>
+</body>
+</html>
